@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LexForge rules
+- AI analysis runs in src/lib/analyze.server.ts via @lovable.dev/ai-gateway streamResponse with a strict json_schema (src/lib/analysis-schema.ts); keep schema and TS types in sync.
+- PDFs are parsed in the browser with pdfjs-dist (src/lib/pdf-text.ts) and only extracted text is sent; no storage needed for one-off analyses.
